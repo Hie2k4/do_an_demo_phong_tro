@@ -106,8 +106,7 @@ Hệ thống quản lý phòng trọ hiện đại và toàn diện được xâ
 
 ---
 
-## 🚀 HƯỚNG DẪN SETUP CHO KHÁCH HÀNG MỚI
-
+## 🚀 HƯỚNG DẪN CÀI ĐẶT
 ### Bước 1: Chuẩn bị môi trường
 
 #### 1.1. Cài đặt Node.js
