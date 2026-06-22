@@ -1,0 +1,98 @@
+{
+  "info": {
+    "name": "Bulk Add Khách Thuê",
+    "description": "Collection tự động thêm loạt khách thuê vào database",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "SETUP - Tạo dữ liệu",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// Danh sách 10 khách thuê\nconst khachThueList = [\n  {\n    \"hoTen\": \"Nguyễn Văn A\",\n    \"soDienThoai\": \"09876543210\",\n    \"email\": \"nguyenvana@email.com\",\n    \"cccd\": \"123456789012\",\n    \"ngaySinh\": \"1995-06-15\",\n    \"gioiTinh\": \"nam\",\n    \"queQuan\": \"Thành phố Hồ Chí Minh\",\n    \"ngheNghiep\": \"Kỹ sư phần mềm\"\n  },\n  {\n    \"hoTen\": \"Trần Thị B\",\n    \"soDienThoai\": \"09876543211\",\n    \"email\": \"tranthib@email.com\",\n    \"cccd\": \"123456789013\",\n    \"ngaySinh\": \"1998-03-20\",\n    \"gioiTinh\": \"nu\",\n    \"queQuan\": \"Hà Nội\",\n    \"ngheNghiep\": \"Giáo viên\"\n  },\n  {\n    \"hoTen\": \"Lê Văn C\",\n    \"soDienThoai\": \"09876543212\",\n    \"email\": \"levanc@email.com\",\n    \"cccd\": \"123456789014\",\n    \"ngaySinh\": \"2000-12-10\",\n    \"gioiTinh\": \"nam\",\n    \"queQuan\": \"Đà Nẵng\",\n    \"ngheNghiep\": \"Nhân viên bán hàng\"\n  },\n  {\n    \"hoTen\": \"Phạm Thị D\",\n    \"soDienThoai\": \"09876543213\",\n    \"email\": \"phamthid@email.com\",\n    \"cccd\": \"123456789015\",\n    \"ngaySinh\": \"1997-05-25\",\n    \"gioiTinh\": \"nu\",\n    \"queQuan\": \"Cần Thơ\",\n    \"ngheNghiep\": \"Kế toán\"\n  },\n  {\n    \"hoTen\": \"Hoàng Văn E\",\n    \"soDienThoai\": \"09876543214\",\n    \"email\": \"hoangvane@email.com\",\n    \"cccd\": \"123456789016\",\n    \"ngaySinh\": \"1996-08-30\",\n    \"gioiTinh\": \"nam\",\n    \"queQuan\": \"Bình Dương\",\n    \"ngheNghiep\": \"Lái xe\"\n  },\n  {\n    \"hoTen\": \"Võ Thị F\",\n    \"soDienThoai\": \"09876543215\",\n    \"email\": \"vothif@email.com\",\n    \"cccd\": \"123456789017\",\n    \"ngaySinh\": \"1999-01-12\",\n    \"gioiTinh\": \"nu\",\n    \"queQuan\": \"Long An\",\n    \"ngheNghiep\": \"Nhân viên IT\"\n  },\n  {\n    \"hoTen\": \"Trương Văn G\",\n    \"soDienThoai\": \"09876543216\",\n    \"email\": \"truongvang@email.com\",\n    \"cccd\": \"123456789018\",\n    \"ngaySinh\": \"1994-11-18\",\n    \"gioiTinh\": \"nam\",\n    \"queQuan\": \"Vũng Tàu\",\n    \"ngheNghiep\": \"Quản lý dự án\"\n  },\n  {\n    \"hoTen\": \"Dương Thị H\",\n    \"soDienThoai\": \"09876543217\",\n    \"email\": \"duongthih@email.com\",\n    \"cccd\": \"123456789019\",\n    \"ngaySinh\": \"2001-04-07\",\n    \"gioiTinh\": \"nu\",\n    \"queQuan\": \"Quảng Ninh\",\n    \"ngheNghiep\": \"Sinh viên\"\n  },\n  {\n    \"hoTen\": \"Bùi Văn I\",\n    \"soDienThoai\": \"09876543218\",\n    \"email\": \"buivani@email.com\",\n    \"cccd\": \"123456789020\",\n    \"ngaySinh\": \"1993-09-22\",\n    \"gioiTinh\": \"nam\",\n    \"queQuan\": \"Hải Phòng\",\n    \"ngheNghiep\": \"Thợ xây\"\n  },\n  {\n    \"hoTen\": \"Ngô Thị J\",\n    \"soDienThoai\": \"09876543219\",\n    \"email\": \"ngothij@email.com\",\n    \"cccd\": \"123456789021\",\n    \"ngaySinh\": \"2002-02-14\",\n    \"gioiTinh\": \"nu\",\n    \"queQuan\": \"Bắc Ninh\",\n    \"ngheNghiep\": \"Nhân viên khách sạn\"\n  }\n];\n\n// Lưu vào biến environment\npm.environment.set(\"khachThueList\", JSON.stringify(khachThueList));\npm.environment.set(\"currentIndex\", 0);\npm.environment.set(\"totalCount\", khachThueList.length);\n\nconsole.log(\"✅ Đã setup dữ liệu\");\nconsole.log(\"📊 Tổng số khách thuê: \" + khachThueList.length);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Setup xong - chạy request 'Thêm Khách Thuê' tiếp theo\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/khach-thue",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "khach-thue"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Thêm Khách Thuê (Loop)",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// Lấy dữ liệu từ biến\nconst khachThueList = JSON.parse(pm.environment.get(\"khachThueList\"));\nconst currentIndex = parseInt(pm.environment.get(\"currentIndex\"));\nconst totalCount = parseInt(pm.environment.get(\"totalCount\"));\n\n// Kiểm tra xem còn dữ liệu không\nif (currentIndex < totalCount) {\n  const currentKhachThue = khachThueList[currentIndex];\n  \n  // Set body request\n  pm.request.body.raw = JSON.stringify(currentKhachThue);\n  \n  console.log(`\\n📝 Thêm khách thuê ${currentIndex + 1}/${totalCount}: ${currentKhachThue.hoTen}`);\n  console.log(`📞 Số điện thoại: ${currentKhachThue.soDienThoai}`);\n} else {\n  console.log(\"\\n✅ Hoàn thành! Đã thêm tất cả \" + totalCount + \" khách thuê\");\n}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const totalCount = parseInt(pm.environment.get(\"totalCount\"));\nlet currentIndex = parseInt(pm.environment.get(\"currentIndex\"));\n\nif (pm.response.code === 201 || pm.response.code === 200) {\n  console.log(`✅ Thêm khách thuê ${currentIndex + 1} thành công`);\n  currentIndex++;\n  pm.environment.set(\"currentIndex\", currentIndex);\n  \n  if (currentIndex < totalCount) {\n    console.log(`\\n➡️  Tiếp tục với khách thuê tiếp theo...\\n`);\n    postman.setNextRequest(\"Thêm Khách Thuê (Loop)\");\n  } else {\n    console.log(\"\\n🎉 HOÀN THÀNH! Đã thêm tất cả \" + totalCount + \" khách thuê vào database\");\n    postman.setNextRequest(null);\n  }\n} else {\n  console.log(`❌ Lỗi khi thêm khách thuê ${currentIndex + 1}`);\n  console.log(\"Response: \" + pm.response.text());\n  postman.setNextRequest(null);\n}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "description": "Token Admin/Nhân viên"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/khach-thue",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "khach-thue"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": "YOUR_ADMIN_TOKEN",
+      "type": "string",
+      "description": "Token từ đăng nhập Admin"
+    }
+  ]
+}

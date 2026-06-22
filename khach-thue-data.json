@@ -1,0 +1,102 @@
+[
+  {
+    "hoTen": "Nguyễn Văn A",
+    "soDienThoai": "09876543210",
+    "email": "nguyenvana@email.com",
+    "cccd": "123456789012",
+    "ngaySinh": "1995-06-15",
+    "gioiTinh": "nam",
+    "queQuan": "Thành phố Hồ Chí Minh",
+    "ngheNghiep": "Kỹ sư phần mềm"
+  },
+  {
+    "hoTen": "Trần Thị B",
+    "soDienThoai": "09876543211",
+    "email": "tranthib@email.com",
+    "cccd": "123456789013",
+    "ngaySinh": "1998-03-20",
+    "gioiTinh": "nu",
+    "queQuan": "Hà Nội",
+    "ngheNghiep": "Giáo viên"
+  },
+  {
+    "hoTen": "Lê Văn C",
+    "soDienThoai": "09876543212",
+    "email": "levanc@email.com",
+    "cccd": "123456789014",
+    "ngaySinh": "2000-12-10",
+    "gioiTinh": "nam",
+    "queQuan": "Đà Nẵng",
+    "ngheNghiep": "Nhân viên bán hàng"
+  },
+  {
+    "hoTen": "Phạm Thị D",
+    "soDienThoai": "09876543213",
+    "email": "phamthid@email.com",
+    "cccd": "123456789015",
+    "ngaySinh": "1997-05-25",
+    "gioiTinh": "nu",
+    "queQuan": "Cần Thơ",
+    "ngheNghiep": "Kế toán"
+  },
+  {
+    "hoTen": "Hoàng Văn E",
+    "soDienThoai": "09876543214",
+    "email": "hoangvane@email.com",
+    "cccd": "123456789016",
+    "ngaySinh": "1996-08-30",
+    "gioiTinh": "nam",
+    "queQuan": "Bình Dương",
+    "ngheNghiep": "Lái xe"
+  },
+  {
+    "hoTen": "Võ Thị F",
+    "soDienThoai": "09876543215",
+    "email": "vothif@email.com",
+    "cccd": "123456789017",
+    "ngaySinh": "1999-01-12",
+    "gioiTinh": "nu",
+    "queQuan": "Long An",
+    "ngheNghiep": "Nhân viên IT"
+  },
+  {
+    "hoTen": "Trương Văn G",
+    "soDienThoai": "09876543216",
+    "email": "truongvang@email.com",
+    "cccd": "123456789018",
+    "ngaySinh": "1994-11-18",
+    "gioiTinh": "nam",
+    "queQuan": "Vũng Tàu",
+    "ngheNghiep": "Quản lý dự án"
+  },
+  {
+    "hoTen": "Dương Thị H",
+    "soDienThoai": "09876543217",
+    "email": "duongthih@email.com",
+    "cccd": "123456789019",
+    "ngaySinh": "2001-04-07",
+    "gioiTinh": "nu",
+    "queQuan": "Quảng Ninh",
+    "ngheNghiep": "Sinh viên"
+  },
+  {
+    "hoTen": "Bùi Văn I",
+    "soDienThoai": "09876543218",
+    "email": "buivani@email.com",
+    "cccd": "123456789020",
+    "ngaySinh": "1993-09-22",
+    "gioiTinh": "nam",
+    "queQuan": "Hải Phòng",
+    "ngheNghiep": "Thợ xây"
+  },
+  {
+    "hoTen": "Ngô Thị J",
+    "soDienThoai": "09876543219",
+    "email": "ngothij@email.com",
+    "cccd": "123456789021",
+    "ngaySinh": "2002-02-14",
+    "gioiTinh": "nu",
+    "queQuan": "Bắc Ninh",
+    "ngheNghiep": "Nhân viên khách sạn"
+  }
+]

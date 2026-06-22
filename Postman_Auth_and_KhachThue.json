@@ -1,0 +1,353 @@
+{
+  "info": {
+    "name": "Xác Thực & Quản Lý Khách Thuê",
+    "description": "API xác thực và quản lý khách thuê - Ứng dụng quản lý phòng trọ",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "========== ĐĂNG NHẬP & XÁC THỰC ==========",
+      "item": []
+    },
+    {
+      "name": "1. Đăng Nhập Admin/Nhân Viên (NextAuth)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"manager@example.com\",\n  \"matKhau\": \"password123\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/callback/credentials",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "auth", "callback", "credentials"]
+        },
+        "description": "Đăng nhập dành cho Admin hoặc Nhân viên qua NextAuth.\n\n⚠️ LƯU Ý: Endpoint này trả về session cookie, không trả về JWT token trực tiếp.\n\nCách sử dụng:\n1. Đăng nhập qua Postman (sẽ tự động lưu cookie)\n2. Cookie sẽ được gửi tự động trong các request tiếp theo\n\nAlternatively, nếu bạn cần JWT token trực tiếp, hãy dùng endpoint đăng ký (request #2) để tạo người dùng mới, hoặc liên hệ admin để lấy token."
+      },
+      "response": []
+    },
+    {
+      "name": "2. Đăng Ký Admin/Nhân Viên Mới (REST API)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ten\": \"Nguyễn Quản Lý\",\n  \"email\": \"manager@example.com\",\n  \"matKhau\": \"password123\",\n  \"soDienThoai\": \"0912345678\",\n  \"vaiTro\": \"chuNha\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/register",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "auth", "register"]
+        },
+        "description": "Đăng ký người dùng mới (quản lý hoặc nhân viên)\n\nVai trò (vaiTro):\n- 'chuNha': Chủ nhà (Admin)\n- 'nhanVien': Nhân viên\n\nYêu cầu:\n- ten: 2+ ký tự\n- email: định dạng email hợp lệ\n- matKhau: 6+ ký tự\n- soDienThoai: 10-11 chữ số\n- vaiTro: 'chuNha' hoặc 'nhanVien'"
+      },
+      "response": []
+    },
+    {
+      "name": "========== QUẢN LÝ KHÁCH THUÊ ==========",
+      "item": []
+    },
+    {
+      "name": "3. Thêm Khách Thuê Mới",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer YOUR_JWT_TOKEN",
+            "description": "⚠️ BƯỚC 1: Đăng nhập trước (request #1)\n⚠️ BƯỚC 2: Copy token từ response\n⚠️ BƯỚC 3: Dán token vào đây (thay YOUR_JWT_TOKEN)"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hoTen\": \"Nguyễn Văn A\",\n  \"soDienThoai\": \"09876543210\",\n  \"email\": \"nguyenvana@email.com\",\n  \"cccd\": \"123456789012\",\n  \"ngaySinh\": \"1995-06-15\",\n  \"gioiTinh\": \"nam\",\n  \"queQuan\": \"Thành phố Hồ Chí Minh\",\n  \"ngheNghiep\": \"Kỹ sư phần mềm\",\n  \"anhCCCD\": {\n    \"matTruoc\": \"https://example.com/image1.jpg\",\n    \"matSau\": \"https://example.com/image2.jpg\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/khach-thue",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "khach-thue"]
+        },
+        "description": "Thêm một khách thuê mới vào hệ thống.\n\n❗ BẮTBUỘC:\n- hoTen: 2-100 ký tự\n- soDienThoai: 10-11 chữ số (duy nhất)\n- cccd: 12 chữ số (duy nhất)\n- ngaySinh: YYYY-MM-DD\n- gioiTinh: 'nam', 'nu', 'khac'\n- queQuan: địa chỉ quê quán\n\n📌 TÙYCHỌN:\n- email: định dạng email\n- ngheNghiep: công việc\n- anhCCCD: ảnh CCCD"
+      },
+      "response": []
+    },
+    {
+      "name": "4. Thêm Khách Thuê - Ví dụ Nữ",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer YOUR_JWT_TOKEN"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hoTen\": \"Trần Thị B\",\n  \"soDienThoai\": \"09876543211\",\n  \"email\": \"tranthib@email.com\",\n  \"cccd\": \"123456789013\",\n  \"ngaySinh\": \"1998-03-20\",\n  \"gioiTinh\": \"nu\",\n  \"queQuan\": \"Hà Nội\",\n  \"ngheNghiep\": \"Giáo viên\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/khach-thue",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "khach-thue"]
+        },
+        "description": "Ví dụ thêm khách thuê nữ"
+      },
+      "response": []
+    },
+    {
+      "name": "5. Thêm Khách Thuê - Không Email",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer YOUR_JWT_TOKEN"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hoTen\": \"Lê Văn C\",\n  \"soDienThoai\": \"09876543212\",\n  \"cccd\": \"123456789014\",\n  \"ngaySinh\": \"2000-12-10\",\n  \"gioiTinh\": \"nam\",\n  \"queQuan\": \"Đà Nẵng\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/khach-thue",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "khach-thue"]
+        },
+        "description": "Ví dụ thêm khách thuê mà không cung cấp email (tùy chọn)"
+      },
+      "response": []
+    },
+    {
+      "name": "6. Lấy Danh Sách Khách Thuê",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer YOUR_JWT_TOKEN"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/khach-thue?page=1&limit=10",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "khach-thue"],
+          "query": [
+            {
+              "key": "page",
+              "value": "1",
+              "description": "Số trang (mặc định: 1)"
+            },
+            {
+              "key": "limit",
+              "value": "10",
+              "description": "Số lượng bản ghi trên trang (mặc định: 1000)"
+            },
+            {
+              "key": "search",
+              "value": "",
+              "description": "Tìm kiếm theo tên, số điện thoại, CCCD hoặc email",
+              "disabled": true
+            },
+            {
+              "key": "trangThai",
+              "value": "",
+              "description": "Lọc theo trạng thái: 'dangThue', 'daTraPhong', 'chuaThue'",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "Lấy danh sách tất cả khách thuê với phân trang"
+      },
+      "response": []
+    },
+    {
+      "name": "7. Tìm Kiếm Khách Thuê",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer YOUR_JWT_TOKEN"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/khach-thue?page=1&limit=20&search=Nguyễn",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "khach-thue"],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "20"
+            },
+            {
+              "key": "search",
+              "value": "Nguyễn",
+              "description": "Tìm theo tên, số điện thoại, CCCD hoặc email"
+            }
+          ]
+        },
+        "description": "Tìm kiếm khách thuê theo tên, số điện thoại, CCCD hoặc email"
+      },
+      "response": []
+    },
+    {
+      "name": "8. Lọc Theo Trạng Thái",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer YOUR_JWT_TOKEN"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/khach-thue?trangThai=dangThue&limit=50",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "khach-thue"],
+          "query": [
+            {
+              "key": "trangThai",
+              "value": "dangThue",
+              "description": "Giá trị: 'dangThue' (đang thuê), 'daTraPhong' (đã trả phòng), 'chuaThue' (chưa thuê)"
+            },
+            {
+              "key": "limit",
+              "value": "50"
+            }
+          ]
+        },
+        "description": "Lấy danh sách khách thuê theo trạng thái"
+      },
+      "response": []
+    },
+    {
+      "name": "9. Chi Tiết Khách Thuê (ID)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer YOUR_JWT_TOKEN"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/khach-thue/6759e1234567890123456789",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "khach-thue", "6759e1234567890123456789"]
+        },
+        "description": "Lấy thông tin chi tiết của 1 khách thuê.\nThay '6759e1234567890123456789' bằng ID thực tế từ danh sách (request #6)"
+      },
+      "response": []
+    },
+    {
+      "name": "10. Cập Nhật Khách Thuê",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer YOUR_JWT_TOKEN"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hoTen\": \"Nguyễn Văn A\",\n  \"soDienThoai\": \"09876543210\",\n  \"email\": \"nguyenvana.updated@email.com\",\n  \"cccd\": \"123456789012\",\n  \"ngaySinh\": \"1995-06-15\",\n  \"gioiTinh\": \"nam\",\n  \"queQuan\": \"Thành phố Hồ Chí Minh, Quận 7\",\n  \"ngheNghiep\": \"Kỹ sư Phần Mềm Senior\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/khach-thue/6759e1234567890123456789",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "khach-thue", "6759e1234567890123456789"]
+        },
+        "description": "Cập nhật thông tin khách thuê.\nThay '6759e1234567890123456789' bằng ID thực tế"
+      },
+      "response": []
+    },
+    {
+      "name": "11. Xóa Khách Thuê",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer YOUR_JWT_TOKEN",
+            "description": "Cần role admin (chuNha) - nhân viên không được phép xóa"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/khach-thue/6759e1234567890123456789",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "khach-thue", "6759e1234567890123456789"]
+        },
+        "description": "Xóa khách thuê (chỉ admin). Thay '6759e1234567890123456789' bằng ID thực tế"
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "YOUR_JWT_TOKEN",
+      "type": "string",
+      "description": "Lấy từ response của request Đăng Nhập (#1)"
+    }
+  ]
+}
